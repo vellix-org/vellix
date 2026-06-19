@@ -21,3 +21,17 @@ export function collectIds(node: DocNode, acc: string[] = []): string[] {
   if (node.children !== undefined) for (const c of node.children) collectIds(c, acc);
   return acc;
 }
+
+/** All nodes in document order (root first). */
+export function walk(node: DocNode, acc: DocNode[] = []): DocNode[] {
+  acc.push(node);
+  if (node.children !== undefined) for (const c of node.children) walk(c, acc);
+  return acc;
+}
+
+export function findFirst(
+  node: DocNode,
+  pred: (n: DocNode) => boolean,
+): DocNode | undefined {
+  return walk(node).find(pred);
+}

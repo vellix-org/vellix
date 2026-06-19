@@ -131,6 +131,23 @@ function cloneInternal(node: DocNode, remint: boolean): DocNode {
 }
 
 /**
+ * Deep clone a subtree, keeping ids that are present and minting ids only where
+ * absent. Used when inserting nodes: externally-built nodes (AI / import) arrive
+ * id-less and get fresh ids; captured subtrees (from a delete) keep their ids so
+ * undo/redo restores identical structure.
+ */
+export function materialize(node: DocNode): DocNode {
+  const out: DocNode = {
+    id: (node as { id?: NodeId }).id || mintId(),
+    type: node.type,
+    attrs: { ...node.attrs },
+  };
+  if (node.children !== undefined) out.children = node.children.map(materialize);
+  if (node.text !== undefined) out.text = node.text;
+  return out;
+}
+
+/**
  * Ensure every node in a subtree has an id, minting fresh ids where absent.
  * Externally-constructed batches (AI / import) may omit ids; this fills them in
  * without disturbing ids that are already present.
