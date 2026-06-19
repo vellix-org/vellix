@@ -1,0 +1,34 @@
+{
+  "name": "@vellix/core",
+  "version": "0.0.1",
+  "description": "Vellix core engine: canonical DocLang tree, parse/serialize, operation algebra, and Engine.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "saxes": "^6.0.0"
+  },
+  "keywords": [
+    "doclang",
+    "xml",
+    "document",
+    "ast",
+    "operational-transform"
+  ]
+}

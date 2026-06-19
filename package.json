@@ -1,15 +1,36 @@
 {
-  "name": "vellix",
+  "name": "vellix-monorepo",
   "version": "0.0.1",
-  "description": "An AI-native editor for DocLang — structured, presentation-grade documents with the ease of markdown.",
+  "description": "Vellix — an AI-native editor for DocLang. Monorepo root.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vellix-org/vellix.git"
+    "url": "git+https://github.com/vellix-org/vellix.git"
   },
   "homepage": "https://github.com/vellix-org/vellix#readme",
   "bugs": "https://github.com/vellix-org/vellix/issues",
   "type": "module",
-  "private": false,
-  "keywords": ["doclang", "editor", "documents", "ai", "markdown"]
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "fast-check": "^4.1.1",
+    "typescript": "^5.7.0",
+    "vitest": "^4.0.0"
+  },
+  "keywords": [
+    "doclang",
+    "editor",
+    "documents",
+    "ai",
+    "markdown"
+  ]
 }
