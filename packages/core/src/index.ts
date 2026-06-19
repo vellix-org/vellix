@@ -43,7 +43,10 @@ export {
   type ValidationResult,
   type ValidationIssue,
   hasError,
+  NoopValidator,
 } from "./validate/validator.js";
+
+export { StructuralValidator } from "./validate/structural.js";
 
 export {
   VellixError,

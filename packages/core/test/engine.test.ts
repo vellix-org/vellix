@@ -173,7 +173,9 @@ describe("engine — invertibility property (fast-check)", () => {
   it("apply→undo restores serialize() exactly; redo replays it", () => {
     fc.assert(
       fc.property(fc.nat({ max: fixtures.length - 1 }), fc.array(opSpec, { minLength: 1, maxLength: 4 }), (fi, specs) => {
-        const e = createEngine(fixtures[fi]!);
+        // This property exercises operation/undo mechanics, so it deliberately
+        // disables validation (random ops may produce structurally-invalid trees).
+        const e = createEngine(fixtures[fi]!, { validateOnApply: false });
         const before = e.serialize();
         const ops = specs.map((s) => toOperation(s, e.tree())).filter((o): o is Operation => o !== undefined);
         if (ops.length === 0) return true;

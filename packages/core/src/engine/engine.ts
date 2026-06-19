@@ -10,12 +10,8 @@ import { cloneSubtree, type DocNode, type DocTree, type NodeId } from "../model/
 import { applyBatch } from "../ops/apply.js";
 import { invertBatch } from "../ops/invert.js";
 import type { Operation, OperationBatch, Origin } from "../ops/types.js";
-import {
-  hasError,
-  NoopValidator,
-  type ValidationResult,
-  type Validator,
-} from "../validate/validator.js";
+import { hasError, type ValidationResult, type Validator } from "../validate/validator.js";
+import { StructuralValidator } from "../validate/structural.js";
 
 export interface Engine {
   tree(): DocTree;
@@ -49,8 +45,8 @@ export class VellixEngine implements Engine {
   constructor(root: DocTree, opts: EngineOptions = {}) {
     this.root = root;
     this.index = new IndexMap(root);
-    this.validator = opts.validator ?? new NoopValidator();
-    this.validateOnApply = opts.validateOnApply ?? false;
+    this.validator = opts.validator ?? new StructuralValidator();
+    this.validateOnApply = opts.validateOnApply ?? true;
   }
 
   tree(): DocTree {
