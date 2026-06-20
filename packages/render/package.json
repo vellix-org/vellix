@@ -1,0 +1,34 @@
+{
+  "name": "@vellix/render",
+  "version": "0.0.1",
+  "description": "Vellix render: pure DocLang tree + theme -> HTML/CSS view, reused by the editor and every export target.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@vellix/core": "^0.0.1"
+  },
+  "keywords": [
+    "doclang",
+    "render",
+    "theme",
+    "html",
+    "css"
+  ]
+}
