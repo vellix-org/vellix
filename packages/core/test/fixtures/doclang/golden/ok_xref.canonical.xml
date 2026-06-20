@@ -1,0 +1,11 @@
+<doclang xmlns="https://www.doclang.ai/ns/v0" version="0.6">
+  <picture>
+    <thread thread_id="1"/>
+    <location value="20"/>
+    <location value="30"/>
+    <location value="40"/>
+    <location value="50"/>
+    <src uri="https://example.com/image.jpg"/>
+  </picture>
+  <text><xref thread_id="1"/>Figure 3</text>
+</doclang>
