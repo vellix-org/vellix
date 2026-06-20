@@ -1,0 +1,11 @@
+<doclang xmlns="https://www.doclang.ai/ns/v0" version="0.6">
+  <heading level="1">Vellix</heading>
+  <text>An <bold>AI-native</bold> editor for <italic>DocLang</italic>. See <text><href uri="https://doclang.ai"/>the spec</text>.</text>
+  <heading level="2">Features</heading>
+  <list class="unordered"><ldiv/><text>markdown import</text><ldiv/><text>canonical output</text><ldiv><marker><checkbox class="selected"/></marker></ldiv><text>done task</text><ldiv><marker><checkbox class="unselected"/></marker></ldiv><text>pending task</text></list>
+  <table><ched/><text>Feature</text><ched/><text>Status</text><nl/><fcel/><text>import</text><fcel/><text>yes</text><nl/><fcel/><text>export</text><fcel/><text>later</text><nl/></table>
+  <code><label value="ts"/><content>const x: number = 1;</content></code>
+  <group>
+    <text>A blockquote with <code>code</code>.</text>
+  </group>
+</doclang>
